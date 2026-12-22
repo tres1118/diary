@@ -127,15 +127,16 @@ async function shrink(f){
 }
 ON('add',()=>{picking=true;$('file').click()});
 $('file').addEventListener('cancel',()=>{picking=false});
-$('file').onchange=async e=>{
-  picking=false;const fs=[...e.target.files],d=cur;e.target.value='';let bad='';$('add').disabled=true;
+$('file').onchange=e=>{picking=false;const fs=[...e.target.files];e.target.value='';addFiles(fs)};
+async function addFiles(fs){
+  const d=cur;let bad='';$('add').disabled=true;
   for(const f of fs){
     if(!open||!key)break;say('사진을 넣는 중…');let u;
     try{u=await shrink(f)}catch{bad='열 수 없는 사진 형식입니다. JPG나 PNG로 바꿔서 넣어 주세요.';continue}
     try{const id=hex(rnd(16));await store(id,'p',await seal(key,u,'p:'+id));edit({photos:[...get(d).photos,id]},d)}catch{bad='사진을 저장하지 못했습니다. 저장 공간을 확인해 주세요.';break}
   }
   $('add').disabled=false;await flush();if(bad)say(bad);
-};
+}
 $('pics').onclick=e=>{const b=e.target.closest('button');if(b){$('big').dataset.p=b.dataset.p;if(urls[b.dataset.p])$('bigimg').src=urls[b.dataset.p];else $('bigimg').removeAttribute('src');$('big').showModal()}};
 ON('rm',()=>{const old={d:cur,v:get(cur)};$('big').close();edit({photos:old.v.photos.filter(x=>x!==$('big').dataset.p)});gone=old;page()});
 for(const b of document.querySelectorAll('[data-x]'))b.onclick=()=>b.closest('dialog').close();
