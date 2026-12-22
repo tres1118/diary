@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'self';style-src 'self';img-src 'self' blob:;connect-src 'self' https://www.googleapis.com;manifest-src 'self';worker-src 'self';base-uri 'none';form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#74213f">
+<title>나의 일기장</title><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="stylesheet" href="style.css"></head><body>
+<header><h1>나의 일기장</h1><div id="bar" hidden><button id="setb">설정</button><button id="lockb">잠그기</button><button id="today" class="gold">오늘 쓰기</button></div></header>
+<section id="gate">
+<svg viewBox="0 0 170 190" aria-hidden="true"><path d="M22 16h116a12 12 0 0 1 12 12v140a12 12 0 0 1-12 12H22z" fill="#fff"/><path d="M14 10h114a12 12 0 0 1 12 12v140a12 12 0 0 1-12 12H14z" fill="#9c3a5c"/><path d="M14 10h16v164H14z" fill="#521329"/><path d="M96 10h18v56l-9-9-9 9z" fill="#f2b632"/><path d="M104 88h46a6 6 0 0 1 6 6v20a6 6 0 0 1-6 6h-46z" fill="#521329"/><rect x="92" y="84" width="34" height="40" rx="6" fill="#f2b632"/><path d="M109 98a5 5 0 0 1 3 9v7h-6v-7a5 5 0 0 1 3-9z" fill="#521329"/></svg>
+<p id="gmsg" role="status">일기장을 여는 중…</p>
+<form id="openf" hidden><button type="button" id="finger" class="gold" hidden>지문으로 열기</button><input id="pw" class="pin" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="off" aria-label="비밀번호 숫자 4자리" placeholder="숫자 4자리"><button class="line">비밀번호로 열기</button><button type="button" id="forgot">비밀번호를 잊었어요</button></form>
+<form id="restf" hidden><input id="r0" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="복구 코드" placeholder="복구 코드"><input id="r1" class="pin" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="off" aria-label="새 비밀번호 숫자 4자리" placeholder="새 비밀번호 4자리"><input id="r2" class="pin" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="off" aria-label="새 비밀번호 한 번 더" placeholder="한 번 더"><button class="gold">일기장 열기</button><button type="button" id="rback" hidden>돌아가기</button></form>
+<form id="newf" hidden><input id="n1" class="pin" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="off" aria-label="새 비밀번호 숫자 4자리" placeholder="새 비밀번호 4자리"><input id="n2" class="pin" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="off" aria-label="새 비밀번호 한 번 더" placeholder="한 번 더"><button class="gold">새 일기장 만들기</button>
+<small>전에 쓰던 일기가 있다면</small>
+<button type="button" id="fromG" class="line" hidden>구글 드라이브에서 되살리기</button><button type="button" id="fromF" class="line">백업 파일로 되살리기</button></form>
+</section>
+<main class="book" id="book" hidden>
+<section class="write"><h2 id="day"></h2><div class="moods" id="moods" role="group" aria-label="오늘의 기분"></div>
+<textarea id="text" maxlength="50000" aria-labelledby="day" placeholder="오늘은 어떤 하루였나요?"></textarea>
+<div id="pics"></div>
+<div class="tools"><button id="add">사진 넣기</button><span>말로 쓰려면 키보드의 마이크 버튼을 누르세요.</span></div>
+<div class="foot"><span id="status" role="status"></span><button id="retry" hidden>다시 저장</button><button id="undo" hidden>삭제 취소</button><button id="del" hidden>이 일기 삭제</button></div></section>
+<section class="side"><div class="month"><button id="prev" aria-label="이전 달">‹</button><b id="ym"></b><button id="next" aria-label="다음 달">›</button></div><div class="cal" id="cal"></div>
+<input id="q" type="search" autocomplete="off" placeholder="지난 일기 검색" aria-label="지난 일기 검색"><div id="list"></div>
+<p id="gstat" role="status"></p><button id="syncb" class="link" hidden>구글에 저장하기</button></section>
+</main>
+<dialog id="big" aria-label="사진 크게 보기"><img id="bigimg" alt="일기 사진"><div><button id="rm">사진 삭제</button><button data-x>닫기</button></div></dialog>
+<dialog id="setd" aria-label="설정"><h2>설정</h2>
+<button id="inst" class="row" hidden>홈 화면에 설치</button>
+<button id="fset" class="row">지문으로 열기 켜기</button>
+<button id="pset" class="row">비밀번호 바꾸기</button>
+<button id="cset" class="row">복구 코드 보기</button>
+<button id="gset" class="row">구글 드라이브 연결</button>
+<button id="exp" class="row">암호화된 백업 파일 만들기</button>
+<button id="imp" class="row">백업 파일 합치기</button>
+<details><summary>구글 등록에 넣을 주소</summary><p>승인된 자바스크립트 원본<br><code id="uo"></code></p><p>승인된 리디렉션 URI<br><code id="ur"></code></p></details>
+<p id="smsg" role="status"></p><div><span></span><button data-x>닫기</button></div></dialog>
+<dialog id="pwd" aria-label="비밀번호 바꾸기"><form id="pwf"><h2>비밀번호 바꾸기</h2><label>지금 비밀번호<input id="p0" class="pin" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="off"></label><label>새 비밀번호 (숫자 4자리)<input id="p1" class="pin" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="off"></label><label>새 비밀번호 한 번 더<input id="p2" class="pin" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="off"></label><p id="pmsg" role="status"></p><div><button type="button" data-x>닫기</button><button class="ok">저장</button></div></form></dialog>
+<dialog id="cd" aria-labelledby="ct"><h2 id="ct">복구 코드</h2><p>종이에 적어 안전한 곳에 두세요. 휴대폰을 바꾸거나 비밀번호를 잊었을 때 필요합니다.</p><output id="code"></output><p><b>이 코드와 휴대폰을 모두 잃으면 아무도 일기를 되살릴 수 없습니다.</b> 캡처해서 사진첩에 두거나 다른 사람에게 보내지 마세요.</p><div><button data-x>적어 두었습니다</button><button id="cgo" class="ok" hidden>적었고, 구글 연결</button></div></dialog>
+<input id="file" type="file" accept="image/*" multiple hidden><input id="bfile" type="file" hidden>
+<script src="config.js"></script><script src="app.js"></script></body></html>
